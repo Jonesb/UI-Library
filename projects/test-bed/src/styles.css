@@ -1,0 +1,17 @@
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--jb-color-background);
+  color: var(--jb-color-text);
+  font-family: var(--jb-font-family);
+}
+
+/* A project's own colours, each with a light and a dark value. */
+.forest {
+  --jb-color-accent: light-dark(#1f7044, #7fd6a4);
+  --jb-color-selected: light-dark(#dff2e7, #1f4531);
+}

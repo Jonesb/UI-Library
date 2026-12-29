@@ -1,0 +1,21 @@
+<h1>Theme</h1>
+<fieldset class="themes">
+  <legend>Colour theme</legend>
+  <label>
+    <input type="radio" name="theme" [checked]="!forest()" (change)="setForest(false)" />
+    Default
+  </label>
+  <label>
+    <input type="radio" name="theme" [checked]="forest()" (change)="setForest(true)" />
+    Forest
+  </label>
+</fieldset>
+<h2>Colour tokens</h2>
+<ul class="swatches">
+  @for (token of colourTokens; track token) {
+    <li class="swatch">
+      <span class="colour" [style.background]="'var(' + token + ')'"></span>
+      <code>{{ token }}</code>
+    </li>
+  }
+</ul>

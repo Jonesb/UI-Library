@@ -1,0 +1,71 @@
+import { TestBed } from '@angular/core/testing';
+import { provideRouter, Router } from '@angular/router';
+import { App } from './app';
+import { routes } from './app.routes';
+
+function find(root: HTMLElement, selector: string) {
+  const element = root.querySelector<HTMLElement>(selector);
+  if (!element) throw new Error(`Nothing matches ${selector}`);
+  return element;
+}
+
+async function open(url: string) {
+  const fixture = TestBed.createComponent(App);
+  await TestBed.inject(Router).navigateByUrl(url);
+  await fixture.whenStable();
+  return { fixture, root: fixture.nativeElement as HTMLElement };
+}
+
+describe('test bed', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    document.documentElement.removeAttribute('data-jb-mode');
+    document.documentElement.classList.remove('forest');
+    vi.stubGlobal('matchMedia', () => Object.assign(new EventTarget(), { matches: false }));
+    TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it('opens on the table page and shows all the components', async () => {
+    const { root } = await open('/');
+    expect(TestBed.inject(Router).url).toBe('/table');
+    for (const name of ['title-bar', 'theme-toggle', 'nav-bar', 'filter', 'table']) {
+      expect(root.querySelector(`jb-${name}`), name).not.toBeNull();
+    }
+    expect(find(root, 'a[aria-current="page"]').textContent).toBe('Table and filter');
+  });
+
+  it('switches the page between light and dark', async () => {
+    const { root } = await open('/');
+    find(root, 'jb-theme-toggle button').click();
+    expect(document.documentElement.getAttribute('data-jb-mode')).toBe('dark');
+  });
+
+  it('filters the table', async () => {
+    const { fixture, root } = await open('/table');
+    expect(root.querySelectorAll('tbody tr')).toHaveLength(20);
+    const field = root.querySelector('input');
+    if (!field) throw new Error('The filter has no input');
+    field.value = 'rollwell';
+    field.dispatchEvent(new Event('input'));
+    await fixture.whenStable();
+    expect(root.querySelectorAll('tbody tr')).toHaveLength(3);
+    expect(find(root, '[role="status"]').textContent).toBe('Showing 3 of 20 rows');
+  });
+
+  it('switches to the Forest colours, and keeps them while moving between pages', async () => {
+    const { fixture, root } = await open('/theme');
+    const choices = () => Array.from(root.querySelectorAll<HTMLInputElement>('input[type=radio]'));
+    expect(choices().map(({ checked }) => checked)).toEqual([true, false]);
+    choices()[1].click();
+    expect(document.documentElement.classList).toContain('forest');
+
+    await TestBed.inject(Router).navigateByUrl('/table');
+    await TestBed.inject(Router).navigateByUrl('/theme');
+    await fixture.whenStable();
+    expect(choices().map(({ checked }) => checked)).toEqual([false, true]);
+  });
+});

@@ -1,0 +1,53 @@
+<div class="scroll" role="region" tabindex="0" [attr.aria-label]="caption()">
+  <table class="table">
+    <caption class="caption">
+      {{
+        caption()
+      }}
+    </caption>
+    <thead>
+      <tr>
+        @for (column of columns(); track column.key) {
+          @let direction = sortDirection(column);
+          <th scope="col" [class.end]="column.align === 'end'" [attr.aria-sort]="direction">
+            @if (column.sortable) {
+              <button type="button" class="sort" (click)="cycleSort(column)">
+                {{ column.header }}
+                <svg aria-hidden="true" viewBox="0 0 24 24" class="icon">
+                  @switch (direction) {
+                    @case ('ascending') {
+                      <path d="M12 19V5m-6 6 6-6 6 6" />
+                    }
+                    @case ('descending') {
+                      <path d="M12 5v14m-6-6 6 6 6-6" />
+                    }
+                    @default {
+                      <path d="m8 9 4-4 4 4M8 15l4 4 4-4" />
+                    }
+                  }
+                </svg>
+              </button>
+            } @else {
+              {{ column.header }}
+            }
+          </th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of visibleRows(); track row) {
+        <tr>
+          @for (column of columns(); track column.key) {
+            <td [class.end]="column.align === 'end'">{{ cellText(row, column) }}</td>
+          }
+        </tr>
+      } @empty {
+        <tr>
+          <td class="empty" [attr.colspan]="columns().length">{{ emptyText() }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+<!-- Always in the page, because screen readers only announce changes to a region they know. -->
+<div class="status" role="status">{{ status() }}</div>
