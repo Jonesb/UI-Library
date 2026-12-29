@@ -1,0 +1,14 @@
+/* In a layer, so that a project's ordinary CSS overrides it whatever the load order. */
+@layer jb-theme {
+  :root {
+    color-scheme: light dark;
+  }
+
+  :root[data-jb-mode='light'] {
+    color-scheme: light;
+  }
+
+  :root[data-jb-mode='dark'] {
+    color-scheme: dark;
+  }
+}
