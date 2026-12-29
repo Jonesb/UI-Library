@@ -1,0 +1,8 @@
+<h1>Table and filter</h1>
+<jb-filter
+  class="filter"
+  label="Filter parts"
+  placeholder="Part, supplier or date"
+  [(value)]="filter"
+/>
+<jb-table caption="Parts" [rows]="parts" [columns]="columns" [filter]="filter()" />
