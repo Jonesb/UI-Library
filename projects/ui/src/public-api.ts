@@ -1,5 +1,6 @@
 /*
- * Public API Surface of ui
+ * Public API Surface of @jonesb/ui-library
  */
 
-export * from './lib/ui';
+export * from './lib/theme/theme';
+export * from './lib/theme-toggle/theme-toggle';
