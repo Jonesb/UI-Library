@@ -30,7 +30,10 @@ export default defineConfig(
     rules: {
       '@angular-eslint/component-selector': [
         'error',
-        { type: 'element', prefix: 'jb', style: 'kebab-case' },
+        [
+          { type: 'element', prefix: 'jb', style: 'kebab-case' },
+          { type: 'attribute', prefix: 'jb', style: 'camelCase' },
+        ],
       ],
       '@angular-eslint/directive-selector': [
         'error',
