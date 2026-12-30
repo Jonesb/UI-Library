@@ -33,6 +33,8 @@ You need Node 24.15 or later in version 24, or Node 26 or later.
 | `npm run build`   | Builds the library to `dist/ui` and the test bed to `dist/test-bed`                |
 | `npm run package` | Builds, then packs the library as `dist/jonesb-ui-library-0.1.0.tgz`               |
 
+The "Form examples" pages in the test bed show three ways to build a form with native controls and the theme tokens: a template-driven form, a reactive form and a signal form. The library has no form components apart from the filter.
+
 ## Using the library in another project
 
 The project needs Angular 22.3 or later in version 22.
