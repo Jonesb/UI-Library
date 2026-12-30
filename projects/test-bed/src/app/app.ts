@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { JbNavBar, JbNavItem, JbThemeToggle, JbTitleBar } from '@jonesb/ui-library';
+import { JbNavBar, JbNavGroup, JbNavItem, JbThemeToggle, JbTitleBar } from '@jonesb/ui-library';
 
 @Component({
   imports: [
     JbNavBar,
+    JbNavGroup,
     JbNavItem,
     JbThemeToggle,
     JbTitleBar,

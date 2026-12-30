@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { ChildPage } from './child-page/child-page';
 import { TablePage } from './table-page/table-page';
 import { ThemePage } from './theme-page/theme-page';
 
@@ -6,4 +7,6 @@ export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'table' },
   { path: 'table', component: TablePage, title: 'Table and filter' },
   { path: 'theme', component: ThemePage, title: 'Theme' },
+  { path: 'first-child', component: ChildPage, title: 'First child' },
+  { path: 'second-child', component: ChildPage, title: 'Second child' },
 ];
