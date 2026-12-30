@@ -1,0 +1,122 @@
+<h1>Form and list</h1>
+<p>A stock count, built as a signal form with <code>form()</code>, which adds rows to a table.</p>
+<div class="columns">
+  <div class="entry">
+    <form class="form" [formRoot]="count">
+      <div class="field">
+        @let partError = errorText(count.part);
+        <label class="label" for="part">Part (required)</label>
+        <select
+          id="part"
+          class="control"
+          [formField]="count.part"
+          [attr.aria-invalid]="partError !== null"
+          [attr.aria-describedby]="partError === null ? null : 'part-error'"
+        >
+          <option value="">Choose a part</option>
+          @for (part of partNames; track part) {
+            <option [value]="part">{{ part }}</option>
+          }
+        </select>
+        @if (partError !== null) {
+          <p id="part-error" class="error">Error: {{ partError }}</p>
+        }
+      </div>
+      <div class="field">
+        @let countedByError = errorText(count.countedBy);
+        <label class="label" for="counted-by">Counted by (required)</label>
+        <input
+          id="counted-by"
+          class="control"
+          autocomplete="name"
+          [formField]="count.countedBy"
+          [attr.aria-invalid]="countedByError !== null"
+          [attr.aria-describedby]="countedByError === null ? null : 'counted-by-error'"
+        />
+        @if (countedByError !== null) {
+          <p id="counted-by-error" class="error">Error: {{ countedByError }}</p>
+        }
+      </div>
+      <div class="field">
+        @let quantityError = errorText(count.quantity);
+        <label class="label" for="quantity">Quantity (required)</label>
+        <input
+          type="number"
+          id="quantity"
+          class="control"
+          [formField]="count.quantity"
+          [attr.aria-invalid]="quantityError !== null"
+          [attr.aria-describedby]="quantityError === null ? null : 'quantity-error'"
+        />
+        @if (quantityError !== null) {
+          <p id="quantity-error" class="error">Error: {{ quantityError }}</p>
+        }
+      </div>
+      <div class="field">
+        @let countedOnError = errorText(count.countedOn);
+        <label class="label" for="counted-on">Counted on (required)</label>
+        <input
+          type="date"
+          id="counted-on"
+          class="control"
+          [formField]="count.countedOn"
+          [attr.aria-invalid]="countedOnError !== null"
+          [attr.aria-describedby]="countedOnError === null ? null : 'counted-on-error'"
+        />
+        @if (countedOnError !== null) {
+          <p id="counted-on-error" class="error">Error: {{ countedOnError }}</p>
+        }
+      </div>
+      <div class="field">
+        @let nextCountDueError = errorText(count.nextCountDue);
+        <label class="label" for="next-count-due">Next count due</label>
+        <input
+          type="date"
+          id="next-count-due"
+          class="control"
+          [formField]="count.nextCountDue"
+          [attr.aria-invalid]="nextCountDueError !== null"
+          [attr.aria-describedby]="nextCountDueError === null ? null : 'next-count-due-error'"
+        />
+        @if (nextCountDueError !== null) {
+          <p id="next-count-due-error" class="error">Error: {{ nextCountDueError }}</p>
+        }
+      </div>
+      <fieldset class="group">
+        <legend>Checks done</legend>
+        <label class="choice"
+          ><input type="checkbox" [formField]="count.checks.labels" /> Labels</label
+        >
+        <label class="choice"
+          ><input type="checkbox" [formField]="count.checks.packaging" /> Packaging</label
+        >
+        <label class="choice"
+          ><input type="checkbox" [formField]="count.checks.location" /> Location</label
+        >
+      </fieldset>
+      <fieldset class="group">
+        <legend>Condition</legend>
+        <label class="choice"
+          ><input type="radio" value="Good" [formField]="count.condition" /> Good</label
+        >
+        <label class="choice"
+          ><input type="radio" value="Damaged" [formField]="count.condition" /> Damaged</label
+        >
+      </fieldset>
+      <div class="field">
+        <label class="label" for="notes">Notes</label>
+        <textarea id="notes" class="control" rows="3" [formField]="count.notes"></textarea>
+      </div>
+      <button type="submit" class="button">Add count</button>
+    </form>
+    <!-- Always in the page, because screen readers only announce changes to a region they know. -->
+    <p class="result" role="status">{{ result() }}</p>
+  </div>
+  <jb-table
+    class="records"
+    caption="Stock counts"
+    emptyText="No counts yet"
+    [rows]="records()"
+    [columns]="columns"
+  />
+</div>

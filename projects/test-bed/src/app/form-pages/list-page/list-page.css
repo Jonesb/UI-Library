@@ -1,0 +1,18 @@
+/* The records go below the form when there isn't room for both. */
+.columns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.entry {
+  flex: 1 1 18rem;
+  min-width: 0;
+  max-width: 30rem;
+}
+
+.records {
+  flex: 3 1 32rem;
+  min-width: 0;
+}

@@ -98,6 +98,7 @@ describe('test bed', () => {
   it.each([
     ['/forms/one-column', 'One column'],
     ['/forms/sections', 'Grouped sections'],
+    ['/forms/list', 'Form and list'],
   ])('opens %s from the group of form examples', async (url, heading) => {
     const { root } = await open(url);
     expect(find(root, 'main h1').textContent).toBe(heading);
