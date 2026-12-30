@@ -1,0 +1,30 @@
+<div class="header">
+  <button
+    type="button"
+    jbNavItem
+    class="parent"
+    [class.expanded]="expanded()"
+    [label]="label()"
+    [attr.aria-expanded]="open()"
+    [attr.aria-current]="holdsCurrentPage() ? 'true' : null"
+    (click)="toggle()"
+  >
+    <ng-content select="[jbNavGroupIcon]" />
+  </button>
+  <svg aria-hidden="true" viewBox="0 0 24 24" class="chevron" [class.shrunk]="!expanded()">
+    @if (open()) {
+      <path d="m5 15 7-7 7 7" />
+    } @else {
+      <path d="m5 9 7 7 7-7" />
+    }
+  </svg>
+</div>
+<div
+  class="children"
+  role="group"
+  [class.shrunk]="!expanded()"
+  [attr.aria-label]="label()"
+  [hidden]="!open()"
+>
+  <ng-content />
+</div>

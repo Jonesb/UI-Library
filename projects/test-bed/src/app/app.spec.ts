@@ -79,4 +79,19 @@ describe('test bed', () => {
     await fixture.whenStable();
     expect(choices().map(({ checked }) => checked)).toEqual([false, true]);
   });
+
+  it('opens the group of child items on the page of a child', async () => {
+    const { fixture, root } = await open('/table');
+    const parent = find(root, 'jb-nav-group button[aria-expanded]');
+    expect(find(parent, '.label').textContent).toBe('Child items');
+    expect(parent.getAttribute('aria-expanded')).toBe('false');
+
+    await TestBed.inject(Router).navigateByUrl('/second-child');
+    await vi.waitFor(() => {
+      expect(parent.getAttribute('aria-expanded')).toBe('true');
+    });
+    await fixture.whenStable();
+    expect(find(root, 'jb-nav-group a[aria-current="page"]').textContent).toBe('Second child');
+    expect(find(root, 'main h1').textContent).toBe('Second child');
+  });
 });
