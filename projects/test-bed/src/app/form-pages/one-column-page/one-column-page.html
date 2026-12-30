@@ -1,0 +1,131 @@
+<h1>One column</h1>
+<p>A contact request, built as a template-driven form with <code>ngModel</code>.</p>
+<form #element #form="ngForm" class="form" (ngSubmit)="submit(form, element)">
+  <div class="field">
+    @let nameInvalid = nameModel.invalid && nameModel.touched;
+    <label class="label" for="name">Name (required)</label>
+    <input
+      #nameModel="ngModel"
+      id="name"
+      name="name"
+      class="control"
+      autocomplete="name"
+      required
+      [(ngModel)]="name"
+      [attr.aria-invalid]="nameInvalid"
+      [attr.aria-describedby]="nameInvalid ? 'name-error' : null"
+    />
+    @if (nameInvalid) {
+      <p id="name-error" class="error">Error: Enter your name</p>
+    }
+  </div>
+  <div class="field">
+    @let emailInvalid = emailModel.invalid && emailModel.touched;
+    <label class="label" for="email">Email (required)</label>
+    <input
+      #emailModel="ngModel"
+      type="email"
+      id="email"
+      name="email"
+      class="control"
+      autocomplete="email"
+      required
+      email
+      [(ngModel)]="email"
+      [attr.aria-invalid]="emailInvalid"
+      [attr.aria-describedby]="emailInvalid ? 'email-error' : null"
+    />
+    @if (emailInvalid) {
+      <p id="email-error" class="error">
+        @if (emailModel.hasError('required')) {
+          Error: Enter your email address
+        } @else {
+          Error: Enter an email address like name&#64;example.com
+        }
+      </p>
+    }
+  </div>
+  <div class="field">
+    <label class="label" for="phone">Phone</label>
+    <input
+      type="tel"
+      id="phone"
+      name="phone"
+      class="control"
+      autocomplete="tel"
+      [(ngModel)]="phone"
+    />
+  </div>
+  <div class="field">
+    @let topicInvalid = topicModel.invalid && topicModel.touched;
+    <label class="label" for="topic">Topic (required)</label>
+    <select
+      #topicModel="ngModel"
+      id="topic"
+      name="topic"
+      class="control"
+      required
+      [(ngModel)]="topic"
+      [attr.aria-invalid]="topicInvalid"
+      [attr.aria-describedby]="topicInvalid ? 'topic-error' : null"
+    >
+      <option value="">Choose a topic</option>
+      @for (option of topics; track option) {
+        <option [value]="option">{{ option }}</option>
+      }
+    </select>
+    @if (topicInvalid) {
+      <p id="topic-error" class="error">Error: Choose a topic</p>
+    }
+  </div>
+  <div class="field">
+    <label class="label" for="preferred-date">Preferred date</label>
+    <input
+      type="date"
+      id="preferred-date"
+      name="preferredDate"
+      class="control"
+      [(ngModel)]="preferredDate"
+    />
+  </div>
+  <div class="field">
+    @let messageInvalid = messageModel.invalid && messageModel.touched;
+    <label class="label" for="message">Message (required)</label>
+    <textarea
+      #messageModel="ngModel"
+      id="message"
+      name="message"
+      class="control"
+      rows="4"
+      required
+      [(ngModel)]="message"
+      [attr.aria-invalid]="messageInvalid"
+      [attr.aria-describedby]="messageInvalid ? 'message-error' : null"
+    ></textarea>
+    @if (messageInvalid) {
+      <p id="message-error" class="error">Error: Enter a message</p>
+    }
+  </div>
+  <div class="field">
+    @let consentInvalid = consentModel.invalid && consentModel.touched;
+    <div class="choice">
+      <input
+        #consentModel="ngModel"
+        type="checkbox"
+        id="consent"
+        name="consent"
+        required
+        [(ngModel)]="consent"
+        [attr.aria-invalid]="consentInvalid"
+        [attr.aria-describedby]="consentInvalid ? 'consent-error' : null"
+      />
+      <label for="consent">I agree to be contacted (required)</label>
+    </div>
+    @if (consentInvalid) {
+      <p id="consent-error" class="error">Error: Tick the box to agree to be contacted</p>
+    }
+  </div>
+  <button type="submit" class="button">Send request</button>
+</form>
+<!-- Always in the page, because screen readers only announce changes to a region they know. -->
+<p class="result" role="status">{{ result() }}</p>

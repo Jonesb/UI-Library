@@ -2,14 +2,14 @@
 
 Angular components that share one theme, with light and dark modes:
 
-| Component                               | Selector                                              |
-| :-------------------------------------- | :---------------------------------------------------- |
-| Navigation bar that expands and shrinks | `jb-nav-bar`, with `jbNavItem` on each link or button |
-| Table with sorting and filtering        | `jb-table`                                            |
-| Split button with a list of sub-items   | `jb-split-button`                                     |
-| Title bar                               | `jb-title-bar`                                        |
-| Filter (a search box)                   | `jb-filter`                                           |
-| Light and dark switch                   | `jb-theme-toggle`                                     |
+| Component                               | Selector                                                                                  |
+| :-------------------------------------- | :---------------------------------------------------------------------------------------- |
+| Navigation bar that expands and shrinks | `jb-nav-bar`, with `jbNavItem` on each link or button                                     |
+| Table with sorting and filtering        | `jb-table`                                                                                |
+| Split button with a list of sub-items   | `jb-split-button`                                                                         |
+| Title bar                               | `jb-title-bar`                                                                            |
+| Filter (a search box)                   | `jb-filter`                                                                               |
+| Light and dark switch                   | `jb-theme-toggle`                                                                         |
 | Component                               | Selector                                                                                  |
 | :-------------------------------------- | :---------------------------------------------------------------------------------------- |
 | Navigation bar that expands and shrinks | `jb-nav-bar`, with `jbNavItem` on each link or button, and `jb-nav-group` for child items |
@@ -32,6 +32,8 @@ You need Node 24.15 or later in version 24, or Node 26 or later.
 | `npm test`        | Runs all the tests once                                                            |
 | `npm run build`   | Builds the library to `dist/ui` and the test bed to `dist/test-bed`                |
 | `npm run package` | Builds, then packs the library as `dist/jonesb-ui-library-0.1.0.tgz`               |
+
+The "Form examples" pages in the test bed show three ways to build a form with native controls and the theme tokens: a template-driven form, a reactive form and a signal form. The library has no form components apart from the filter.
 
 ## Using the library in another project
 

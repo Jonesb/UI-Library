@@ -1,0 +1,25 @@
+/* Room for two columns of fields, but not for three. */
+.form {
+  max-width: 40rem;
+}
+
+.section {
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  gap: 1rem;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+/* Level with the control beside it, which has a label above. */
+.section > .choice {
+  align-self: end;
+  min-height: 2.5rem;
+}
