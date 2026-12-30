@@ -1,6 +1,6 @@
 import { Component, input, model } from '@angular/core';
 
-/** Navigation for the left-hand side, holding `jbNavItem` links or buttons. */
+/** Navigation for the left-hand side, holding `jbNavItem` links or buttons, and `jb-nav-group`. */
 @Component({
   selector: 'jb-nav-bar',
   templateUrl: './nav-bar.html',
