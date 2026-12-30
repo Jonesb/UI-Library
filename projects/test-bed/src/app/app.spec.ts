@@ -29,7 +29,7 @@ describe('test bed', () => {
     vi.unstubAllGlobals();
   });
 
-  it('opens on the table page and shows all the components', async () => {
+  it('opens on the table page and shows its components', async () => {
     const { root } = await open('/');
     expect(TestBed.inject(Router).url).toBe('/table');
     for (const name of ['title-bar', 'theme-toggle', 'nav-bar', 'filter', 'table']) {
@@ -54,6 +54,17 @@ describe('test bed', () => {
     await fixture.whenStable();
     expect(root.querySelectorAll('tbody tr')).toHaveLength(3);
     expect(find(root, '[role="status"]').textContent).toBe('Showing 3 of 20 rows');
+  });
+
+  it('shows the last action chosen on the split button page', async () => {
+    const { fixture, root } = await open('/split-button');
+    expect(find(root, 'a[aria-current="page"]').textContent).toBe('Split button');
+    const status = find(root, '[role="status"]');
+    expect(status.textContent).toBe('Last action: None yet');
+
+    find(root, 'jb-split-button button').click();
+    await fixture.whenStable();
+    expect(status.textContent).toBe('Last action: Save');
   });
 
   it('switches to the Forest colours, and keeps them while moving between pages', async () => {
