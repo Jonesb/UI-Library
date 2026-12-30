@@ -2,13 +2,13 @@
 
 Angular components that share one theme, with light and dark modes:
 
-| Component                               | Selector                                              |
-| :-------------------------------------- | :---------------------------------------------------- |
-| Navigation bar that expands and shrinks | `jb-nav-bar`, with `jbNavItem` on each link or button |
-| Table with sorting and filtering        | `jb-table`                                            |
-| Title bar                               | `jb-title-bar`                                        |
-| Filter (a search box)                   | `jb-filter`                                           |
-| Light and dark switch                   | `jb-theme-toggle`                                     |
+| Component                               | Selector                                                                                  |
+| :-------------------------------------- | :---------------------------------------------------------------------------------------- |
+| Navigation bar that expands and shrinks | `jb-nav-bar`, with `jbNavItem` on each link or button, and `jb-nav-group` for child items |
+| Table with sorting and filtering        | `jb-table`                                                                                |
+| Title bar                               | `jb-title-bar`                                                                            |
+| Filter (a search box)                   | `jb-filter`                                                                               |
+| Light and dark switch                   | `jb-theme-toggle`                                                                         |
 
 The package is `@jonesb/ui-library`. It isn't published to a registry, so projects install it from a file.
 
@@ -49,7 +49,7 @@ The project needs Angular 22.3 or later in version 22.
    }
    ```
 
-4. Import the components you need. This example uses all of them.
+4. Import the components you need. This example uses most of them.
 
    `src/app/app.ts`:
 
@@ -147,6 +147,31 @@ The project needs Angular 22.3 or later in version 22.
 - Each item is your own link or button. Its content is the icon, and its `label` becomes a tooltip when the bar is shrunk.
 - The item with `aria-current="page"` is shown as the current page. `ariaCurrentWhenActive` sets that for router links.
 - The bar takes the height of its container.
+
+To give an item child items, put them in a `jb-nav-group`, inside the bar:
+
+```html
+<jb-nav-group label="Reports" [(open)]="reportsOpen">
+  <svg jbNavGroupIcon><!-- An icon, 20 by 20 pixels --></svg>
+  <a
+    jbNavItem
+    label="Sales"
+    routerLink="/reports/sales"
+    routerLinkActive
+    ariaCurrentWhenActive="page"
+  >
+    <!-- An icon -->
+  </a>
+</jb-nav-group>
+```
+
+- `label` is required. It is the text of the parent button, which opens and closes the group, and it names the list of children for screen readers.
+- The content marked `jbNavGroupIcon` is the parent's icon.
+- `open` is two-way and optional. A group starts closed, and several can be open at once.
+- The children are ordinary items. Give each one an icon, because the shrunk bar shows only icons.
+- A group opens by itself when one of its children becomes the current page, even if you set `open` to `false`. A visitor can then close it, and its parent shows that the current page is inside.
+- The parent isn't a link. If the group has an overview page, give that page its own child item. If its address is the start of its siblings' addresses, add `[routerLinkActiveOptions]="{ exact: true }"` to that item, so that it isn't also marked as current on their pages.
+- Groups can't go inside other groups.
 
 ### Table
 
