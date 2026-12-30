@@ -6,6 +6,7 @@ Angular components that share one theme, with light and dark modes:
 | :-------------------------------------- | :---------------------------------------------------- |
 | Navigation bar that expands and shrinks | `jb-nav-bar`, with `jbNavItem` on each link or button |
 | Table with sorting and filtering        | `jb-table`                                            |
+| Split button with a list of sub-items   | `jb-split-button`                                     |
 | Title bar                               | `jb-title-bar`                                        |
 | Filter (a search box)                   | `jb-filter`                                           |
 | Light and dark switch                   | `jb-theme-toggle`                                     |
@@ -49,7 +50,7 @@ The project needs Angular 22.3 or later in version 22.
    }
    ```
 
-4. Import the components you need. This example uses all of them.
+4. Import the components you need. This example uses most of them.
 
    `src/app/app.ts`:
 
@@ -175,6 +176,45 @@ The project needs Angular 22.3 or later in version 22.
 - `emptyText` shows when there are no rows. The default is `No rows to show`.
 - `sort` is two-way and optional: `{ key: 'total', direction: 'descending' }`, or `null` for the original order.
 
+### Split button
+
+```html
+<jb-split-button
+  label="Save"
+  menuLabel="More ways to save"
+  [items]="saveItems"
+  [disabled]="saving()"
+  (action)="save()"
+  (itemSelect)="saveAs($event.key)"
+/>
+```
+
+```ts
+protected readonly saveItems: JbSplitButtonItem[] = [
+  { key: 'copy', label: 'Save a copy' },
+  { key: 'template', label: 'Save as a template', disabled: true },
+];
+```
+
+- `label` and `items` are required. `label` is the text of the main button.
+- Each `JbSplitButtonItem` has:
+  - `key`: a unique name for the item
+  - `label`: its text
+  - `disabled`: optional. The item can still take focus, so that screen reader users can find it, but choosing it does nothing.
+- `menuLabel` names the arrow button and its list for screen readers. The default is `More options`. If a page has several split buttons, give each a specific one, such as `More ways to save`.
+- `disabled` disables both buttons. With no `items`, only the arrow button is disabled.
+- `action` emits when the main button is chosen.
+- `itemSelect` emits the item chosen from the list. The list has closed by then and focus is back on the arrow button, so you can move focus in your handler.
+
+| Key                             | What it does                                                              |
+| :------------------------------ | :------------------------------------------------------------------------ |
+| Enter or Space                  | Presses the button, or chooses the item                                   |
+| Down or Up, on the arrow button | Opens the list at the first or last item                                  |
+| Down or Up, in the list         | Moves through the items, and round from one end to the other              |
+| Home or End                     | Moves to the first or last item                                           |
+| Escape                          | Closes the list                                                           |
+| Tab or Shift+Tab                | Closes the list and moves to the next control, or back to the main button |
+
 ### Title bar
 
 ```html
@@ -225,17 +265,17 @@ export class App {
 
 Every colour comes from a CSS variable:
 
-| Token                       | Used for                     | Light     | Dark      |
-| :-------------------------- | :--------------------------- | :-------- | :-------- |
-| `--jb-color-background`     | The page                     | `#f5f7fa` | `#12151b` |
-| `--jb-color-surface`        | Bars, tables and inputs      | `#ffffff` | `#1c212a` |
-| `--jb-color-hover`          | Anything under the pointer   | `#e9edf3` | `#2a313d` |
-| `--jb-color-selected`       | The current navigation item  | `#dfeafb` | `#243a5c` |
-| `--jb-color-text`           | Text                         | `#1a1f29` | `#e8ebf0` |
-| `--jb-color-text-muted`     | Less important text          | `#566072` | `#a7b0bf` |
-| `--jb-color-border`         | Decorative lines             | `#c9d0da` | `#3a4352` |
-| `--jb-color-control-border` | The edges of controls        | `#7a8494` | `#7d8798` |
-| `--jb-color-accent`         | Active items and focus rings | `#1f5fbf` | `#8ab8ff` |
+| Token                       | Used for                         | Light     | Dark      |
+| :-------------------------- | :------------------------------- | :-------- | :-------- |
+| `--jb-color-background`     | The page                         | `#f5f7fa` | `#12151b` |
+| `--jb-color-surface`        | Bars, tables, inputs and buttons | `#ffffff` | `#1c212a` |
+| `--jb-color-hover`          | Anything under the pointer       | `#e9edf3` | `#2a313d` |
+| `--jb-color-selected`       | The current navigation item      | `#dfeafb` | `#243a5c` |
+| `--jb-color-text`           | Text                             | `#1a1f29` | `#e8ebf0` |
+| `--jb-color-text-muted`     | Less important text              | `#566072` | `#a7b0bf` |
+| `--jb-color-border`         | Decorative lines                 | `#c9d0da` | `#3a4352` |
+| `--jb-color-control-border` | The edges of controls            | `#7a8494` | `#7d8798` |
+| `--jb-color-accent`         | Active items and focus rings     | `#1f5fbf` | `#8ab8ff` |
 
 There is also `--jb-font-family` (the system's fonts) and `--jb-radius` (`6px`).
 
@@ -255,6 +295,7 @@ To offer several colour themes, put each set on a class and add that class to `<
 ## Limits
 
 - It needs Angular 22.3 or later in version 22, and a browser that supports the CSS function `light-dark()`.
+- The split button also needs a browser with the Popover API and CSS anchor positioning, including `anchor-scope`. It has been tried in Edge only, not in Firefox or Safari.
 - Server-side rendering is untested.
 - If the saved mode differs from the system's, the page may show the system's mode for a moment while it loads.
-- The built-in labels, such as "Clear filter", are in English only.
+- The built-in labels, such as "Clear filter" and "More options", are in English only.
