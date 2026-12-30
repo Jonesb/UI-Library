@@ -1,0 +1,162 @@
+<h1>Grouped sections</h1>
+<p>A parts order, built as a reactive form with <code>FormGroup</code>.</p>
+<form #element class="form" [formGroup]="form" (ngSubmit)="submit(element)">
+  <fieldset class="group section" formGroupName="contact">
+    <legend>Contact</legend>
+    @let contact = form.controls.contact;
+    <div class="field">
+      @let orderedByInvalid = showsError(contact.controls.orderedBy);
+      <label class="label" for="ordered-by">Ordered by (required)</label>
+      <input
+        id="ordered-by"
+        class="control"
+        autocomplete="name"
+        formControlName="orderedBy"
+        [attr.aria-invalid]="orderedByInvalid"
+        [attr.aria-describedby]="orderedByInvalid ? 'ordered-by-error' : null"
+      />
+      @if (orderedByInvalid) {
+        <p id="ordered-by-error" class="error">Error: Enter who is ordering</p>
+      }
+    </div>
+    <div class="field">
+      @let emailInvalid = showsError(contact.controls.email);
+      <label class="label" for="email">Email (required)</label>
+      <input
+        type="email"
+        id="email"
+        class="control"
+        autocomplete="email"
+        formControlName="email"
+        [attr.aria-invalid]="emailInvalid"
+        [attr.aria-describedby]="emailInvalid ? 'email-error' : null"
+      />
+      @if (emailInvalid) {
+        <p id="email-error" class="error">
+          @if (contact.controls.email.hasError('required')) {
+            Error: Enter an email address
+          } @else {
+            Error: Enter an email address like name&#64;example.com
+          }
+        </p>
+      }
+    </div>
+  </fieldset>
+  <fieldset class="group section" formGroupName="order">
+    <legend>Order</legend>
+    @let order = form.controls.order;
+    <div class="field">
+      @let supplierInvalid = showsError(order.controls.supplier);
+      <label class="label" for="supplier">Supplier (required)</label>
+      <select
+        id="supplier"
+        class="control"
+        formControlName="supplier"
+        [attr.aria-invalid]="supplierInvalid"
+        [attr.aria-describedby]="supplierInvalid ? 'supplier-error' : null"
+      >
+        <option value="">Choose a supplier</option>
+        @for (supplier of suppliers; track supplier) {
+          <option [value]="supplier">{{ supplier }}</option>
+        }
+      </select>
+      @if (supplierInvalid) {
+        <p id="supplier-error" class="error">Error: Choose a supplier</p>
+      }
+    </div>
+    <div class="field">
+      @let partsInvalid = showsError(order.controls.parts);
+      <label class="label" for="parts">Parts (required)</label>
+      <select
+        multiple
+        size="6"
+        id="parts"
+        class="control"
+        formControlName="parts"
+        [attr.aria-invalid]="partsInvalid"
+        [attr.aria-describedby]="partsInvalid ? 'parts-error' : null"
+      >
+        @for (part of partNames; track part) {
+          <option [value]="part">{{ part }}</option>
+        }
+      </select>
+      @if (partsInvalid) {
+        <p id="parts-error" class="error">Error: Choose at least one part</p>
+      }
+    </div>
+    <div class="field">
+      @let quantityInvalid = showsError(order.controls.quantity);
+      <label class="label" for="quantity">Quantity of each (required)</label>
+      <input
+        type="number"
+        id="quantity"
+        class="control"
+        formControlName="quantity"
+        [attr.aria-invalid]="quantityInvalid"
+        [attr.aria-describedby]="quantityInvalid ? 'quantity-error' : null"
+      />
+      @if (quantityInvalid) {
+        <p id="quantity-error" class="error">Error: Enter a quantity of at least 1</p>
+      }
+    </div>
+    <div class="field">
+      @let orderDateInvalid = showsError(order.controls.orderDate);
+      <label class="label" for="order-date">Order date (required)</label>
+      <input
+        type="date"
+        id="order-date"
+        class="control"
+        formControlName="orderDate"
+        [attr.aria-invalid]="orderDateInvalid"
+        [attr.aria-describedby]="orderDateInvalid ? 'order-date-error' : null"
+      />
+      @if (orderDateInvalid) {
+        <p id="order-date-error" class="error">Error: Enter the order date</p>
+      }
+    </div>
+  </fieldset>
+  <fieldset class="group section" formGroupName="delivery">
+    <legend>Delivery</legend>
+    @let delivery = form.controls.delivery;
+    <fieldset class="group full">
+      <legend>Method</legend>
+      <div class="choices">
+        @for (method of methods; track method) {
+          <label class="choice">
+            <input type="radio" name="method" formControlName="method" [value]="method" />
+            {{ method }}
+          </label>
+        }
+      </div>
+    </fieldset>
+    <div class="field full">
+      @let addressInvalid = showsError(delivery.controls.address);
+      <label class="label" for="address"
+        >Delivery address{{ delivery.controls.address.enabled ? ' (required)' : '' }}</label
+      >
+      <textarea
+        id="address"
+        class="control"
+        rows="3"
+        autocomplete="street-address"
+        formControlName="address"
+        [attr.aria-invalid]="addressInvalid"
+        [attr.aria-describedby]="addressInvalid ? 'address-error' : null"
+      ></textarea>
+      @if (addressInvalid) {
+        <p id="address-error" class="error">Error: Enter the delivery address</p>
+      }
+    </div>
+    <div class="field">
+      <label class="label" for="time">Delivery time</label>
+      <input type="time" id="time" class="control" formControlName="time" />
+    </div>
+    <div class="choice">
+      <input type="checkbox" id="gift-wrap" formControlName="giftWrap" />
+      <label for="gift-wrap">Gift wrap</label>
+    </div>
+  </fieldset>
+  <button type="submit" class="button">Place order</button>
+</form>
+<!-- Always in the page, because screen readers only announce changes to a region they know. -->
+<p class="result" role="status">{{ result() }}</p>

@@ -95,17 +95,17 @@ describe('test bed', () => {
     expect(find(root, 'main h1').textContent).toBe('Second child');
   });
 
-  it.each([['/forms/one-column', 'One column']])(
-    'opens %s from the group of form examples',
-    async (url, heading) => {
-      const { root } = await open(url);
-      expect(find(root, 'main h1').textContent).toBe(heading);
-      const links = Array.from(root.querySelectorAll('a[aria-current="page"]'));
-      expect(links.map(({ textContent }) => textContent)).toEqual([heading]);
+  it.each([
+    ['/forms/one-column', 'One column'],
+    ['/forms/sections', 'Grouped sections'],
+  ])('opens %s from the group of form examples', async (url, heading) => {
+    const { root } = await open(url);
+    expect(find(root, 'main h1').textContent).toBe(heading);
+    const links = Array.from(root.querySelectorAll('a[aria-current="page"]'));
+    expect(links.map(({ textContent }) => textContent)).toEqual([heading]);
 
-      const parent = links[0].closest('jb-nav-group')?.querySelector('button[aria-expanded]');
-      expect(parent?.querySelector('.label')?.textContent).toBe('Form examples');
-      expect(parent?.getAttribute('aria-expanded')).toBe('true');
-    },
-  );
+    const parent = links[0].closest('jb-nav-group')?.querySelector('button[aria-expanded]');
+    expect(parent?.querySelector('.label')?.textContent).toBe('Form examples');
+    expect(parent?.getAttribute('aria-expanded')).toBe('true');
+  });
 });

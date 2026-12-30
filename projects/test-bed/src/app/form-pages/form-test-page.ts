@@ -35,6 +35,16 @@ export async function openFormPage(page: Type<unknown>) {
       await fixture.whenStable();
     },
 
+    /** Chooses options in a list box. */
+    select: async (label: string, values: string[]): Promise<void> => {
+      const element = control(label);
+      if (!(element instanceof HTMLSelectElement)) throw new Error(`${label} is not a list box`);
+      for (const option of element.options) option.selected = values.includes(option.text);
+      element.dispatchEvent(new Event('input', { bubbles: true }));
+      element.dispatchEvent(new Event('change', { bubbles: true }));
+      await fixture.whenStable();
+    },
+
     click: async (label: string): Promise<void> => {
       control(label).click();
       await fixture.whenStable();
