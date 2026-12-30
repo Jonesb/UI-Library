@@ -1,0 +1,47 @@
+<div class="buttons">
+  <button type="button" class="main" [disabled]="disabled()" (click)="action.emit()">
+    {{ label() }}
+  </button>
+  <!-- Without popovertarget, the browser closes the list on the press and the click reopens it. -->
+  <button
+    #arrow
+    type="button"
+    class="arrow"
+    aria-haspopup="menu"
+    [attr.popovertarget]="menuId"
+    [attr.aria-controls]="menuId"
+    [attr.aria-expanded]="open()"
+    [attr.aria-label]="menuLabel()"
+    [disabled]="arrowDisabled()"
+    (click)="onArrowClick($event)"
+    (keydown)="onArrowKeydown($event)"
+  >
+    <svg aria-hidden="true" viewBox="0 0 24 24" class="icon">
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  </button>
+</div>
+<div
+  #menu
+  popover
+  role="menu"
+  class="menu"
+  [id]="menuId"
+  [attr.aria-label]="menuLabel()"
+  (toggle)="open.set($event.newState === 'open')"
+>
+  @for (item of items(); track item.key) {
+    <button
+      #itemButton
+      type="button"
+      role="menuitem"
+      tabindex="-1"
+      class="item"
+      [attr.aria-disabled]="item.disabled ? true : null"
+      (click)="choose(item)"
+      (keydown)="onItemKeydown($event, $index)"
+    >
+      {{ item.label }}
+    </button>
+  }
+</div>
