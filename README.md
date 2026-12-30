@@ -2,14 +2,14 @@
 
 Angular components that share one theme, with light and dark modes:
 
-| Component                               | Selector                                              |
-| :-------------------------------------- | :---------------------------------------------------- |
-| Navigation bar that expands and shrinks | `jb-nav-bar`, with `jbNavItem` on each link or button |
-| Table with sorting and filtering        | `jb-table`                                            |
-| Split button with a list of sub-items   | `jb-split-button`                                     |
-| Title bar                               | `jb-title-bar`                                        |
-| Filter (a search box)                   | `jb-filter`                                           |
-| Light and dark switch                   | `jb-theme-toggle`                                     |
+| Component                               | Selector                                                                                  |
+| :-------------------------------------- | :---------------------------------------------------------------------------------------- |
+| Navigation bar that expands and shrinks | `jb-nav-bar`, with `jbNavItem` on each link or button                                     |
+| Table with sorting and filtering        | `jb-table`                                                                                |
+| Split button with a list of sub-items   | `jb-split-button`                                                                         |
+| Title bar                               | `jb-title-bar`                                                                            |
+| Filter (a search box)                   | `jb-filter`                                                                               |
+| Light and dark switch                   | `jb-theme-toggle`                                                                         |
 | Component                               | Selector                                                                                  |
 | :-------------------------------------- | :---------------------------------------------------------------------------------------- |
 | Navigation bar that expands and shrinks | `jb-nav-bar`, with `jbNavItem` on each link or button, and `jb-nav-group` for child items |
